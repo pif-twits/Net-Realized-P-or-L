@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 ноября 2026: формирование дна на Bitcoin и новый сигнал на метрике</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;600&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0E1116}
+  body{font-family:Inter,Arial,sans-serif;color:#E8EAED;overflow:hidden;-webkit-text-size-adjust:100%}
+  .deck{position:fixed;inset:0;overflow:hidden}
+  .deck-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease}
+  .deck-slide.active{opacity:1;visibility:visible;pointer-events:auto}
+  .deck-scaler{transform-origin:center center}
+  .slide{position:relative;width:1920px;height:1080px;background:#0E1116;overflow:hidden}
+  .frame{position:absolute;inset:0}
+  .pad{display:flex;flex-direction:column;gap:32px;width:100%;height:100%;padding:128px 128px 160px}
+  .pad-cover{display:flex;flex-direction:column;justify-content:space-between;gap:48px;width:100%;height:100%;padding:128px}
+  .head{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .label{font-family:Inter,Arial,sans-serif;font-size:24px;font-weight:600;line-height:1.4;color:#F59E0B;letter-spacing:3px;text-transform:uppercase;white-space:pre-wrap}
+  .label-lg{font-size:28px}
+  .h1{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:84px;font-weight:600;line-height:1.1;color:#E8EAED;white-space:pre-wrap}
+  .h2{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:60px;font-weight:600;line-height:1.15;color:#E8EAED;white-space:pre-wrap}
+  .sub{font-family:Inter,Arial,sans-serif;font-size:32px;font-weight:400;line-height:1.4;color:#AEB6C2;white-space:pre-wrap}
+  .row{display:flex;flex-direction:row;align-items:flex-start;gap:48px;min-width:0}
+  .graph{width:1040px;height:585px;object-fit:contain;background:#fff;border-radius:12px;display:block;max-width:none;max-height:none;min-width:0}
+  .col{display:flex;flex-direction:column;gap:12px;width:576px;min-width:576px;max-width:576px}
+  .pair{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .val{font-family:Inter,Arial,sans-serif;font-size:34px;font-weight:600;line-height:1.2;color:#E8EAED;white-space:pre-wrap}
+  .val-amber{color:#F59E0B}
+  .cap{font-family:Inter,Arial,sans-serif;font-size:26px;font-weight:400;line-height:1.4;color:#AEB6C2;white-space:pre-wrap}
+  .note{display:flex;flex-direction:column;gap:8px;background:#161B22;border-left:6px solid #F59E0B;border-radius:12px;padding:28px}
+  .note-t{font-family:Inter,Arial,sans-serif;font-size:32px;font-weight:600;line-height:1.2;color:#E8EAED;white-space:pre-wrap}
+  .foot-l{position:absolute;left:128px;bottom:64px;width:1300px;font-family:Inter,Arial,sans-serif;font-size:24px;font-weight:400;line-height:1.4;color:#8A93A0;white-space:pre-wrap}
+  .foot-r{position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-family:Inter,Arial,sans-serif;font-size:24px;font-weight:400;line-height:1.4;color:#8A93A0}
+  .cards{display:flex;flex-direction:row;align-items:stretch;gap:32px}
+  .card{display:flex;flex-direction:column;gap:12px;flex:1 1 0%;background:#161B22;padding:40px;border-top:6px solid #F59E0B;border-radius:16px}
+  .card-n{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#F59E0B;white-space:pre-wrap}
+  .card-c{font-family:Inter,Arial,sans-serif;font-size:28px;font-weight:400;line-height:1.4;color:#AEB6C2;white-space:pre-wrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .list{display:flex;flex-direction:column;gap:16px}
+  .item{background:#161B22;border-left:6px solid #F59E0B;border-radius:12px;padding:24px;font-family:Inter,Arial,sans-serif;font-size:28px;font-weight:400;line-height:1.4;color:#E8EAED;white-space:pre-wrap}
+  .sum{display:flex;flex-direction:column;gap:8px;background:#161B22;padding:36px;border-top:6px solid #F59E0B;border-radius:16px}
+  .sum-n{font-family:Inter,Arial,sans-serif;font-size:24px;font-weight:600;line-height:1.4;color:#F59E0B}
+  .sum-t{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:34px;font-weight:600;line-height:1.2;color:#E8EAED;white-space:pre-wrap}
+  .sum-c{font-family:Inter,Arial,sans-serif;font-size:26px;font-weight:400;line-height:1.4;color:#AEB6C2;white-space:pre-wrap}
+  .verdict{font-family:Inter,Arial,sans-serif;font-size:32px;font-weight:600;line-height:1.4;color:#E8EAED;white-space:pre-wrap}
+  .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;width:100%;height:100%;padding:128px 128px 160px;text-align:center}
+  .hero-label{font-family:Inter,Arial,sans-serif;font-size:24px;font-weight:600;line-height:1.4;color:#F59E0B;letter-spacing:3px;text-transform:uppercase}
+  .hero-text{font-family:Inter,Arial,sans-serif;font-size:40px;font-weight:400;line-height:1.5;color:#E8EAED;max-width:1320px}
+  .scen{display:flex;flex-direction:row;align-items:flex-start;gap:32px;min-width:0}
+  .scen-col{display:flex;flex-direction:column;gap:12px;width:816px;min-width:816px;max-width:816px}
+  .scen-img{width:816px;height:320px;object-fit:contain;background:#fff;border-radius:12px;display:block}
+  .scen-t{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#F59E0B;white-space:pre-wrap}
+  .scen-c{font-family:Inter,Arial,sans-serif;font-size:26px;font-weight:400;line-height:1.4;color:#AEB6C2;white-space:pre-wrap}
+  .scen-n{font-family:Inter,Arial,sans-serif;font-size:24px;font-weight:400;line-height:1.4;color:#8A93A0;white-space:pre-wrap}
+  .body{font-family:Inter,Arial,sans-serif;font-size:26px;font-weight:400;line-height:1.4;color:#E8EAED;white-space:pre-wrap}
+  .fade{font-family:Inter,Arial,sans-serif;font-size:24px;font-weight:400;line-height:1.4;color:#8A93A0;white-space:pre-wrap}
+  .hud{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:10}
+  .hud button{width:52px;height:52px;border-radius:12px;border:1px solid #2A3341;background:rgba(22,27,34,.85);color:#AEB6C2;font-size:26px;line-height:1;cursor:pointer;font-family:Inter,Arial,sans-serif}
+  .hud button:hover{color:#F59E0B;border-color:#F59E0B}
+  .hud button:disabled{opacity:.35;cursor:default}
+  @media (max-width:768px){
+    .hud{right:12px;top:auto;bottom:12px;transform:none;flex-direction:row}
+    .hud button{width:56px;height:56px;font-size:30px}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="deck-slide active" id="cover" aria-label="Слайд 1 из 9" data-label="27 ноября 2026: формирование дна на Bitcoin и новый сигнал на метрике" data-speaker-notes="Главный вывод. 27 ноября 2026 метрика Net Realized Profit / Loss [365] закрепилась в отрицательной зоне, ниже «0». Это значит, что за последние 365 дней совокупный объём фиксации убытков участниками рынка в долларах США превысил объём фиксации прибыли. Такое поведение метрики характерно для фаз «Накопления»; вероятность формирования рыночного дна оценивается как высокая. Три числа на слайде: дата закрепления ниже нуля (27 ноября 2026), максимальное историческое снижение BTC после появления сигнала (−23,88%, случай 2015 года) и цена BTC на момент сигнала ($59 890). Все три значения взяты из текста, ничего не считано с графиков дополнительно и не добавлено от себя. Источник данных — Glassnode, дата данных — 27 ноября 2026.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad-cover">
+      <div class="head" style="gap:32px">
+        <div class="label label-lg">On-Chain · Net Realized P/L [365]</div>
+        <div class="h1" role="heading" aria-level="1">27 ноября 2026: формирование дна на Bitcoin и новый сигнал на метрике</div>
+        <div class="sub">Net Realized Profit / Loss · EMA 365 · данные на 27 ноября 2026 · источник Glassnode</div>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-n">ниже «0»</div>
+          <div class="card-c">закрепление в отрицательной зоне · 27 ноября 2026</div>
+        </div>
+        <div class="card">
+          <div class="card-n">−23,88%</div>
+          <div class="card-c">максимальное снижение BTC после сигнала · 2015 год</div>
+        </div>
+        <div class="card">
+          <div class="card-n">$59 890</div>
+          <div class="card-c">цена BTC на момент появления сигнала</div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="metric" aria-label="Слайд 2 из 9" data-label="Net Realized P/L [365]: фиксация прибыли против фиксации убытка" data-speaker-notes="Определение и рамка работы. Net Realized Profit / Loss отражает совокупную величину реализованной прибыли или убытка всех держателей монет: это чистая прибыль или убыток в долларах США по всем монетам, потраченным за рассматриваемый период. Показатель считается по фактическим тратам монет, а не по изменению цены. Отдельно: в работе метрика применяется с 365-дневной экспоненциальной скользящей средней (EMA) — это окно сглаживания, а не период, за который считается прибыль или убыток; смешивать эти два «365» нельзя. Основное внимание уделено периодам медвежьих рынков, когда показатель переходит из положительной зоны в отрицательную. Разбираются именно моменты, когда метрика пересекает ключевой уровень «0» и закрепляется ниже него: этот переход — центральный объект исследования. Далее по материалу идут три исторических эпизода (2015, 2018, 2022 годы) и текущая ситуация 27 ноября 2026 года.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad">
+      <div class="head">
+        <div class="label">О метрике · Net Realized P/L [365]</div>
+        <div class="h2" role="heading" aria-level="2">Метрика отражает совокупную величину реализованной прибыли или убытка всех держателей монет</div>
+      </div>
+      <div class="sub">Она рассчитывает чистую прибыль или убыток (в долларах США) по всем монетам, потраченным за рассматриваемый период.</div>
+      <div class="grid2">
+        <div class="item">Метрика рассматривается с применением 365-дневной экспоненциальной скользящей средней (EMA).</div>
+        <div class="item">Основное внимание уделяется периодам «Медвежьих рынков», когда показатель переходит из положительной зоны в отрицательную.</div>
+      </div>
+      <div class="verdict" style="margin-top:auto">Акцент внимания сделан на моментах, когда метрика пересекает ключевой уровень «0» и закрепляется ниже него. Именно этот переход является центральным объектом нашего исследования.</div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">2 / 9</div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="y2015" aria-label="Слайд 3 из 9" data-label="2015: после сигнала BTC снизился на 23,88%" data-speaker-notes="Прецедент 2015 года. Сигнал (переход метрики в отрицательную зону) появился 13 января 2015 года при цене BTC $226. После появления сигнала цена снизилась на 23,88% и достигла локального минимума $172. Проверка арифметики: 226 × (1 − 0,2388) = $172,03 — сходится с указанным минимумом. Это самый глубокий из трёх разобранных случаев; именно он задаёт верхнюю границу возможного снижения в текущей ситуации. График — оригинал Glassnode, без перерисовки и обрезки.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad">
+      <div class="head">
+        <div class="label">Прецедент · 2015</div>
+        <div class="h2" role="heading" aria-level="2">2015: после сигнала BTC снизился на 23,88%</div>
+      </div>
+      <div class="row">
+        <img class="graph" src="assets/y2015.png" alt="График Net Realized Profit / Loss (365 EMA) и цены BTC, 2015 год: сигнал 13 января 2015 при цене $226, локальный минимум $172">
+        <div class="col">
+          <div class="pair"><div class="val">13 января 2015</div><div class="cap">[ дата появления сигнала ]</div></div>
+          <div class="pair"><div class="val">$226</div><div class="cap">[ цена BTC на момент сигнала ]</div></div>
+          <div class="pair"><div class="val val-amber">−23,88%</div><div class="cap">[ снижение после появления сигнала ]</div></div>
+          <div class="pair"><div class="val">$172</div><div class="cap">[ Low - минимум ]</div></div>
+          <div class="note">
+            <div class="note-t">Максимум снижения среди трёх прецедентов</div>
+            <div class="cap">$226 → $172</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">3 / 9</div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="y2018" aria-label="Слайд 4 из 9" data-label="2018: минимум сформировался до сигнала" data-speaker-notes="Прецедент 2018 года. Сигнал появился 16 декабря 2018 года при цене BTC $3 255. Дальнейшего снижения после сигнала не было: минимум $3 237 сформировался днём раньше, до момента появления сигнала. После фиксации сигнала цена практически сразу перешла к восходящему движению и показала устойчивость относительно достигнутого минимума. Это случай, на который опирается сценарий №1 — разворот без дополнительного снижения. Значения дат и цен взяты из текста; на графике они не пересчитывались.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad">
+      <div class="head">
+        <div class="label">Прецедент · 2018</div>
+        <div class="h2" role="heading" aria-level="2">2018: минимум сформировался до сигнала</div>
+      </div>
+      <div class="row">
+        <img class="graph" src="assets/y2018.png" alt="График Net Realized Profit / Loss (365 EMA) и цены BTC, 2018 год: сигнал 16 декабря 2018 при цене $3 255, минимум $3 237 сформирован днём ранее">
+        <div class="col">
+          <div class="pair"><div class="val">16 декабря 2018</div><div class="cap">[ дата появления сигнала ]</div></div>
+          <div class="pair"><div class="val">$3 255</div><div class="cap">[ цена BTC на момент сигнала ]</div></div>
+          <div class="pair"><div class="val">$3 237</div><div class="cap">[ минимум, сформирован днём ранее сигнала ]</div></div>
+          <div class="note">
+            <div class="note-t">Снижения после сигнала не было</div>
+            <div class="cap">Цена практически сразу перешла к восходящему движению</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">4 / 9</div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="y2022" aria-label="Слайд 5 из 9" data-label="2022: после сигнала BTC снизился на 18,27%" data-speaker-notes="Прецедент 2022 года. Сигнал появился 3 июля 2022 года при цене BTC $19 329. После появления сигнала цена снизилась на 18,27% и сформировала минимум $15 798. Проверка арифметики: 19 329 × (1 − 0,1827) = $15 797,6 — сходится с указанным минимумом. Вместе с 2015 и 2018 годами этот случай даёт исторический диапазон снижения после сигнала от 0% до 23,88% — эта формулировка приведена на слайде 6. На слайде 2022 года собственных сравнений не добавлено, только числа исходных данных.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad">
+      <div class="head">
+        <div class="label">Прецедент · 2022</div>
+        <div class="h2" role="heading" aria-level="2">2022: после сигнала BTC снизился на 18,27%</div>
+      </div>
+      <div class="row">
+        <img class="graph" src="assets/y2022.png" alt="График Net Realized Profit / Loss (365 EMA) и цены BTC, 2022 год: сигнал 3 июля 2022 при цене $19 329, минимум $15 798">
+        <div class="col">
+          <div class="pair"><div class="val">3 июля 2022</div><div class="cap">[ дата появления сигнала ]</div></div>
+          <div class="pair"><div class="val">$19 329</div><div class="cap">[ цена BTC на момент сигнала ]</div></div>
+          <div class="pair"><div class="val val-amber">−18,27%</div><div class="cap">[ снижение после появления сигнала ]</div></div>
+          <div class="pair"><div class="val">$15 798</div><div class="cap">[ Low - минимум ]</div></div>
+          <div class="note">
+            <div class="note-t">Диапазон по трём прецедентам: от 0% до 23,88%</div>
+            <div class="cap">2018 — без снижения · 2022 — 18,27% · 2015 — 23,88%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">5 / 9</div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="now" aria-label="Слайд 6 из 9" data-label="2026: новый сигнал на метрике" data-speaker-notes="Текущая ситуация. Сигнал появился 27 ноября 2026 года при цене BTC $59 890. Каким будет снижение — неизвестно. Исторический диапазон после появления сигнала: от 0% до 23,88% по трём предыдущим случаям. Два варианта развития событий: сначала отсутствие дальнейшего снижения (минимум у текущих значений и переход к росту), затем продолжение снижения на 23,88% от уровня сигнала, то есть до $45 588. Проверка арифметики: 59 890 × (1 − 0,2388) = $45 588,2 — сходится. ВАЖНОЕ УТОЧНЕНИЕ: уровень $45 588 рассматривается исключительно как максимально возможный вариант снижения, и ожидается, что достигнут он не будет — снижение завершится раньше. Поэтому на слайде $45 588 обозначен как верхняя граница, а не как цель. Рабочий ориентир негативного сценария — $50 000, то есть снижение на 17–18%: об этом слайд 7. Оба варианта развития событий имеют исторические прецеденты.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad">
+      <div class="head">
+        <div class="label">Текущая ситуация · 2026</div>
+        <div class="h2" role="heading" aria-level="2">2026: новый сигнал на метрике</div>
+      </div>
+      <div class="row">
+        <img class="graph" src="assets/now.png" alt="График Net Realized Profit / Loss (365 EMA) и цены BTC, осень 2026: закрепление метрики ниже «0» 27 ноября 2026 при цене $59 890">
+        <div class="col">
+          <div class="pair"><div class="val">27 ноября 2026</div><div class="cap">[ дата появления сигнала ]</div></div>
+          <div class="pair"><div class="val val-amber">$59 890</div><div class="cap">[ цена BTC на момент появления сигнала ]</div></div>
+          <div class="pair"><div class="val">−23,88% · $45 588</div><div class="cap" style="font-size:24px">[ предельный уровень снижения ; ожидается более раннее завершение снижения ]</div></div>
+          <div class="note">
+            <div class="note-t">Каким будет снижение — неизвестно</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">6 / 9</div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="range" aria-label="Слайд 7 из 9" data-label="Три предыдущих прецедента задают диапазон возможного снижения" data-speaker-notes="Оценка масштаба снижения. Анализ статистических данных метрики указывает на то, что после появления сигнала снижение на BTC варьировалось от 0% до 23,88% — по трём предыдущим случаям (2015, 2018, 2022 годы). Нижняя граница диапазона — случай 2018 года, когда минимум сформировался до сигнала и дальнейшего снижения не было; верхняя — 2015 год с падением на 23,88%. Отдельная оговорка по уровню: снижение на 23,88%, то есть к отметке $45 588, рассматривается исключительно как максимально возможный вариант; в действительности предполагается, что он достигнут не будет и цена завершит снижение раньше — при условии развития более продолжительного снижения. Оба утверждения и цифры взяты из текста без изменений; $45 588 получен как 59 890 × (1 − 0,2388). Второй блок: по ряду других показателей и сопутствующих данных уровень $50 000 рассматривается как потенциальная конечная точка снижения при дальнейшем развитии негативного сценария; снижение от момента появления сигнала составит порядка 17%. Проверка: 17% от $59 890 — это около $49 700, то есть уровень $50 000 округлён в большую сторону.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad">
+      <div class="head">
+        <div class="label">Диапазон снижения</div>
+        <div class="h2" role="heading" aria-level="2">Три предыдущих прецедента задают диапазон возможного снижения</div>
+      </div>
+      <div class="sub">Анализ статистических данных метрики указывает на то, что после появления сигнала снижение на BTC варьировалось от 0% до 23,88%.</div>
+      <div class="note" style="margin-top:auto">
+        <div class="cap">Снижение на - 23,88% ( к отметке $45 588 ) рассматриваю исключительно как максимально возможный вариант снижения ; в действительности же полагаю, что достигнут он не будет и цена завершит снижение раньше при условии развития более продолжительного снижения.</div>
+      </div>
+      <div class="note">
+        <div class="cap">Согласно ряду других показателей и сопутствующих данных, уровень $50 000 рассматривается как потенциальная конечная точка снижения в случае дальнейшего развития негативного сценария. При этом снижение цены от момента появления сигнала составит порядка 17%, что представляется вполне приемлемым и реалистичным вариантом развития событий.</div>
+      </div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">7 / 9</div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="scenarios" aria-label="Слайд 8 из 9" data-label="Два сценария: дно вблизи текущих цен или вблизи $50 000" data-speaker-notes="Два равновероятных сценария. №1: цена уже находится вблизи локального дна, в ближайшее время возможно формирование разворота с последующим переходом к восходящему движению; аналогичная ситуация наблюдалась в 2018 году, когда минимум сформировался до появления сигнала и дальнейшего снижения не было. №2: более негативный вариант, при котором снижение продолжится в направлении $50 000, вблизи этого уровня предполагается формирование окончательного рыночного дна с последующим V-образным разворотом цены; аналогичная ситуация наблюдалась в 2015 и 2022 годах. Оба варианта имеют исторические прецеденты и оба являются равновероятными. Разметка и пунктиры на графиках — из исходных изображений, не перерисованы.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad">
+      <div class="head">
+        <div class="label">Сценарии</div>
+        <div class="h2" role="heading" aria-level="2">Два сценария: дно вблизи текущих цен / дно вблизи 50k</div>
+      </div>
+      <div class="scen">
+        <div class="scen-col">
+          <img class="scen-img" src="assets/scenario1.png" style="height:370px" alt="Сценарий 1: график Net Realized P/L (365 EMA) и цены BTC с разметкой разворота вблизи текущих цен">
+          <div class="scen-t">Сценарий №1</div>
+          <div class="scen-c">Предполагается, что цена уже находится вблизи локального дна: в ближайшее время возможен разворот с переходом к восходящему движению.</div>
+          <div class="scen-n">Аналогичная ситуация наблюдалась в 2018 году.</div>
+        </div>
+        <div class="scen-col">
+          <img class="scen-img" src="assets/scenario2.png" style="height:370px" alt="Сценарий 2: график Net Realized P/L (365 EMA) и цены BTC с разметкой снижения к $50 000 и V-образного разворота">
+          <div class="scen-t">Сценарий №2</div>
+          <div class="scen-c">Рассматривается более негативный вариант развития событий, при котором снижение продолжится в направлении отметки $50 000. Вблизи данного уровня предполагается формирование окончательного рыночного дна с последующим V-образным разворотом цены.</div>
+          <div class="scen-n">Аналогичная ситуация наблюдалась в 2015 и 2022 годах.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">8 / 9</div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="summary" aria-label="Слайд 9 из 10" data-label="27 ноября 2026: закрепление ниже «0» — выводы" data-speaker-notes="Итоги. Заголовок — исходное событие всего разбора: 27 ноября 2026 года на метрике Net Realized Profit/Loss [ 365 ] получено закрепление в отрицательной зоне, ниже «0»; из него следуют три вывода. Первый: за последние 365 дней совокупный объём фиксации убытков участниками рынка в денежном выражении (USD) превысил объём фиксации прибыли. Второй: текущее поведение метрики характерно для исторических периодов, когда BTC находился в фазе «Накопления». Третий: с высокой вероятностью BTC находится на этапе формирования рыночного дна; разворот возможен как вблизи текущих ценовых отметок, так и после дополнительного снижения в направлении $50 000. Оговорка: «с высокой вероятностью» — оценка, а не гарантия; каким будет снижение, неизвестно. Заключение вынесено на следующий слайд.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="pad">
+      <div class="head">
+        <div class="label">Итоги</div>
+        <div class="h2" role="heading" aria-level="2">27 ноября 2026 года на метрике Net Realized Profit/Loss <span style="white-space:nowrap">[ 365 ]</span> было получено закрепление в отрицательной зоне ( ниже «0» ), что позволяет сделать следующие выводы:</div>
+      </div>
+      <div class="cards">
+        <div class="sum" style="flex:1 1 0%">
+          <div class="sum-n">01</div>
+          <div class="sum-t">Убытки превысили прибыль</div>
+          <div class="sum-c">За последние 365 дней совокупный объём фиксации убытков участниками рынка в денежном выражении (USD) превысил объём фиксации прибыли.</div>
+        </div>
+        <div class="sum" style="flex:1 1 0%">
+          <div class="sum-n">02</div>
+          <div class="sum-t">Поведение как в «Накоплении»</div>
+          <div class="sum-c">Текущее поведение метрики характерно для исторических периодов, когда BTC находился в фазе «Накопления».</div>
+        </div>
+        <div class="sum" style="flex:1 1 0%">
+          <div class="sum-n">03</div>
+          <div class="sum-t">Формируется рыночное дно</div>
+          <div class="sum-c">С высокой вероятностью BTC находится на этапе формирования рыночного дна: разворот возможен как у текущих ценовых отметок, так и после дополнительного снижения в направлении $50 000.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">9 / 10</div>
+  </div></div></div>
+</section>
+
+<section class="deck-slide" id="conclusion" aria-label="Слайд 10 из 10" data-label="Заключение: цена Bitcoin в благоприятном диапазоне для долгосрочных позиций" data-speaker-notes="Заключение. Вне зависимости от того, сформируется ли разворот с текущих ценовых отметок или после дополнительного снижения, основная мысль заключается в следующем: с высокой долей вероятности Bitcoin находится на позднем этапе медвежьего рынка, в фазе глобального «Накопления». Следовательно, в настоящий момент цена BITCOIN находится в благоприятном ценовом диапазоне для формирования долгосрочных спотовых позиций. Формулировка перенесена из исходного материала целиком; заменены только кавычки на «ёлочки» и убраны пробелы перед двоеточием по правилам оформления.">
+  <div class="deck-scaler"><div class="slide"><div class="frame">
+    <div class="hero">
+      <div class="hero-label">Заключение</div>
+      <div class="hero-text">Вне зависимости от того, сформируется ли разворот с текущих ценовых отметок или после дополнительного снижения, основная мысль заключается в следующем: с высокой долей вероятности Bitcoin находится на позднем этапе медвежьего рынка, в фазе глобального «Накопления». Следовательно, можем заключить, что в настоящий момент цена BITCOIN находится в благоприятном ценовом диапазоне для формирования долгосрочных спотовых позиций.</div>
+    </div>
+    <div class="foot-l">Net Realized P/L [365] · Glassnode · данные на 27 ноября 2026</div>
+    <div class="foot-r">10 / 10</div>
+  </div></div></div>
+</section>
+
+</div>
+
+<div class="hud">
+  <button id="prev" type="button" aria-label="Предыдущий слайд">‹</button>
+  <button id="next" type="button" aria-label="Следующий слайд">›</button>
+</div>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.deck-slide'));
+  var scalers = Array.prototype.slice.call(deck.querySelectorAll('.deck-scaler'));
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var current = 0;
+
+  for (var k = 0; k < slides.length; k++) {
+    var ft = slides[k].querySelector('.foot-r');
+    if (ft) { ft.textContent = (k + 1) + ' / ' + slides.length; }
+    slides[k].setAttribute('aria-label', 'Слайд ' + (k + 1) + ' из ' + slides.length);
+  }
+
+  function fit() {
+    var scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    for (var i = 0; i < scalers.length; i++) {
+      scalers[i].style.transform = 'scale(' + scale + ')';
+    }
+  }
+
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle('active', i === current);
+    }
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', '#' + (current + 1));
+    }
+  }
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  fit();
+
+  prev.addEventListener('click', function () { show(current - 1); });
+  next.addEventListener('click', function () { show(current + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { show(current + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(current - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { show(0); }
+    else if (e.key === 'End') { show(slides.length - 1); }
+  });
+
+  // Свайп = осознанный горизонтальный жест: ≥ 100 px, не медленнее 0,9 с, с перевесом по горизонтали.
+  // Пинч слайд не листает. По графику и при приближении листает только быстрый флик (≥ 0,45 px/мс).
+  var g = { sx: 0, sy: 0, t0: 0, multi: false, ok: false, img: false };
+
+  function zoomed() {
+    var vv = window.visualViewport;
+    return !!(vv && vv.scale && vv.scale > 1.02);
+  }
+
+  document.addEventListener('touchstart', function (e) {
+    g.ok = false; g.multi = false; g.img = false;
+    if (e.touches.length > 1) { g.multi = true; return; }
+    var el = e.target;
+    if (el && el.closest && el.closest('.hud')) { return; }
+    g.img = !!(el && el.closest && el.closest('.graph, .scen-img'));
+    var t = e.touches[0];
+    g.sx = t.clientX; g.sy = t.clientY; g.t0 = Date.now();
+    g.ok = true;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches.length > 1) { g.multi = true; g.ok = false; return; }
+    if (!g.ok) { return; }
+    if (Math.abs(e.touches[0].clientY - g.sy) > 100) { g.ok = false; }
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (e.touches.length > 1) { return; }
+    if (!g.ok || g.multi) { g.ok = false; g.multi = false; return; }
+    g.ok = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - g.sx;
+    var dy = t.clientY - g.sy;
+    var dt = Date.now() - g.t0;
+    if (dt > 900) { return; }
+    if (Math.abs(dx) < 100) { return; }
+    if (Math.abs(dx) < Math.abs(dy) * 1.5) { return; }
+    if ((g.img || zoomed()) && Math.abs(dx) / Math.max(dt, 1) < 0.45) { return; }
+    if (dx < 0) { show(current + 1); } else { show(current - 1); }
+  }, { passive: true });
+
+  var fromHash = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isNaN(fromHash) ? 0 : fromHash - 1);
+})();
+</script>
+</body>
+</html>
